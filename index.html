@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="B2B Procurement Portal — Serverless, offline-capable digital procurement system with RFQ automation, bid comparison, and ERP integration. Free and open source.">
+<meta name="keywords" content="procurement portal, RFQ software, bid comparison, supplier management, serverless procurement, B2B software, ERP connector, open source">
+<title>B2B Procurement Portal — Serverless Procurement System</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0f1e;--card:#111827;--border:#1f2d45;--accent:#10b981;--accent2:#3b82f6;--text:#f1f5f9;--muted:#64748b}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+nav{background:rgba(10,15,30,.95);backdrop-filter:blur(12px);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.logo{font-weight:800;font-size:1.05rem;color:var(--text);text-decoration:none}.logo em{font-style:normal;color:var(--accent)}
+.nav-links a{color:var(--muted);text-decoration:none;margin-left:1.5rem;font-size:.87rem;transition:color .2s}.nav-links a:hover{color:var(--text)}
+
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(16,185,129,.08),transparent),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(59,130,246,.06),transparent)}
+.floating{position:absolute;border-radius:50%;filter:blur(40px);animation:float 8s ease-in-out infinite}
+.f1{width:300px;height:300px;background:rgba(16,185,129,.06);top:10%;left:5%;animation-delay:0s}
+.f2{width:200px;height:200px;background:rgba(59,130,246,.08);bottom:20%;right:10%;animation-delay:-3s}
+.f3{width:150px;height:150px;background:rgba(16,185,129,.04);top:60%;left:40%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.hero-inner{position:relative;z-index:1;max-width:760px;text-align:center}
+.hero-pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:24px;padding:.35rem 1rem;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:2rem}
+.hero-pill svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5}
+h1{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:900;line-height:1.1;margin-bottom:1.2rem}
+h1 .hl{color:var(--accent)}
+.hero-desc{color:var(--muted);font-size:1.05rem;max-width:540px;margin:0 auto 2.5rem}
+.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.75rem 1.8rem;border-radius:8px;font-weight:700;font-size:.92rem;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5}
+.btn-green{background:var(--accent);color:#fff}.btn-green:hover{background:#059669;transform:translateY(-2px)}
+.btn-blue{background:rgba(59,130,246,.15);color:var(--accent2);border:1px solid rgba(59,130,246,.3)}.btn-blue:hover{background:rgba(59,130,246,.25)}
+
+.features{padding:5rem 2rem;background:var(--card)}.features-inner{max-width:1000px;margin:0 auto}
+h2{font-size:1.8rem;font-weight:800;margin-bottom:.5rem}
+.sub{color:var(--muted);margin-bottom:3rem;font-size:.93rem}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.feat{border:1px solid var(--border);border-radius:14px;padding:1.6rem;transition:border-color .2s}
+.feat:hover{border-color:var(--accent)}
+.f-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:rgba(16,185,129,.1);border-radius:11px;margin-bottom:1rem}
+.f-icon svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.8}
+.feat h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.feat p{font-size:.83rem;color:var(--muted)}
+
+.cta{padding:5rem 2rem;text-align:center}
+.cta-box{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(59,130,246,.08));border:1px solid var(--border);border-radius:20px;padding:3.5rem 2rem;max-width:600px;margin:0 auto}
+.cta-box h3{font-size:1.6rem;font-weight:800;margin-bottom:.8rem}
+.cta-box p{color:var(--muted);margin-bottom:2rem;font-size:.93rem}
+
+footer{background:#060b17;border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.82rem;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}.footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="https://b2bbridge.github.io">B2B <em>PORTAL</em></a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="https://github.com/B2bBridge/b2b-procurement-portal" target="_blank">GitHub</a>
+    <a href="https://b2bbridge.github.io" target="_blank">Main Site</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="floating f1"></div>
+  <div class="floating f2"></div>
+  <div class="floating f3"></div>
+  <div class="hero-inner">
+    <div class="hero-pill">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Serverless · Offline-First · MIT Licensed
+    </div>
+    <h1>Procurement<br><span class="hl">Without the Server</span></h1>
+    <p class="hero-desc">A complete B2B procurement portal that runs entirely in the browser. RFQ automation, bid comparison, supplier management — zero backend infrastructure.</p>
+    <div class="btns">
+      <a class="btn btn-green" href="https://github.com/B2bBridge/b2b-procurement-portal" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        View Source
+      </a>
+      <a class="btn btn-blue" href="https://b2bbridge.github.io" target="_blank">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Main Website
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="features" id="features">
+  <div class="features-inner">
+    <h2>Everything Procurement Needs</h2>
+    <p class="sub">Built for procurement teams, suppliers, and ERP integrators.</p>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3>RFQ Builder</h3>
+        <p>Structured quote request forms with line-item detail, delivery terms, and automatic routing to qualified suppliers.</p>
+      </div>
+      <div class="feat">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Bid Dashboard</h3>
+        <p>Compare supplier bids side by side. Weighted scoring, TCO breakdown, and recommendation engine built in.</p>
+      </div>
+      <div class="feat">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Encrypted Vault</h3>
+        <p>All contracts and documents encrypted with RSA-4096 + AES-256-GCM via SylSir. Stored locally, never on a server.</p>
+      </div>
+      <div class="feat">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>ERP Connector</h3>
+        <p>Webhook-based integration with SAP, Oracle, and custom ERP systems. Bidirectional sync without middleware.</p>
+      </div>
+      <div class="feat">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Offline First</h3>
+        <p>Full functionality after first load. Service worker caching means procurement works on the factory floor, no Wi-Fi needed.</p>
+      </div>
+      <div class="feat">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Multi-Currency</h3>
+        <p>150+ currencies with live rate support. Automatic conversion in bid comparisons and purchase orders.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta">
+  <div class="cta-box">
+    <h3>Questions or ideas?</h3>
+    <p>Open a GitHub Issue to start a conversation. Feature requests, bug reports, and integration questions all welcome.</p>
+    <a class="btn btn-green" href="https://github.com/B2bBridge/b2b-procurement-portal/issues" target="_blank">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Send a message via GitHub Issues
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p><strong style="color:var(--text)">B2B Procurement Portal</strong> · Part of <a href="https://b2bbridge.github.io">B2B BRIDGE</a> · MIT License</p>
+  <p style="margin-top:.5rem">Powered by <a href="https://github.com/mustafa-soylu-full-stack-developer/syl">SYL Language</a> by Mustafa SOYLU</p>
+</footer>
+</body>
+</html>
